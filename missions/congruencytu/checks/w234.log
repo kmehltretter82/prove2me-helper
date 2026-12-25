@@ -5,3 +5,4 @@
   W-edges [(0, 1)] T_S-nbrs ((0,), (1,)) y-groups [[0], [1]]: {'F7*': 453, 'R12': 50}
   W-edges [(0, 1)] T_S-nbrs ((0,), (1,)) y-groups [[0, 1]]: {'R12': 41}
 |W|=2 total 1437: {'F7*': 1320, 'none': 11, 'R12': 106}
+|W|=2 configurations with none of F7,F7*,R10,R12: {('graphic', '3-connected'): 11}
