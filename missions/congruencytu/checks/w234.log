@@ -1,0 +1,7 @@
+  W-edges [] T_S-nbrs ((0, 1), (0, 1)) y-groups [[0], [1]]: {'F7*': 252, 'none': 11, 'R12': 15}
+  W-edges [] T_S-nbrs ((0, 1), (0, 1)) y-groups [[0, 1]]: {'F7*': 41}
+  W-edges [(0, 1)] T_S-nbrs ((0,), (0,)) y-groups [[0], [1]]: {'F7*': 505}
+  W-edges [(0, 1)] T_S-nbrs ((0,), (0,)) y-groups [[0, 1]]: {'F7*': 69}
+  W-edges [(0, 1)] T_S-nbrs ((0,), (1,)) y-groups [[0], [1]]: {'F7*': 453, 'R12': 50}
+  W-edges [(0, 1)] T_S-nbrs ((0,), (1,)) y-groups [[0, 1]]: {'R12': 41}
+|W|=2 total 1437: {'F7*': 1320, 'none': 11, 'R12': 106}
