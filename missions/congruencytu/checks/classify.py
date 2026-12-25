@@ -1,20 +1,12 @@
 """For the configurations with no F7, F7*, R10, R12 minor: are they graphic / 3-connected?"""
 from collections import Counter
 from bm import *
+from bm import _LIB, _ints
 import graft44 as g
 
 
 def three_connected(cols):
-    n, r = len(cols), rank(cols)
-    for m in range(1, 1 << n):
-        k = bin(m).count("1")
-        if k > n // 2:
-            continue
-        x = [cols[i] for i in range(n) if m >> i & 1]
-        y = [cols[i] for i in range(n) if not m >> i & 1]
-        if rank(x) + rank(y) - r < min(2, k):
-            return False
-    return True
+    return bool(_LIB.three_connected(_ints(cols), len(cols)))
 
 
 def matrix_of(WE, nb, grp, branch, lines, k):

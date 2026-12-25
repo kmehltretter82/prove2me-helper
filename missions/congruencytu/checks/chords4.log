@@ -6,4 +6,7 @@
   W-edges [(0, 2), (0, 3), (1, 2), (1, 3)] T_S-nbrs ((), (), (), ()) y-groups [[0, 1], [2, 3]]: {'F7*': 4}
   W-edges [(0, 2), (0, 3), (1, 2), (1, 3)] T_S-nbrs ((), (), (), ()) y-groups [[0, 1, 2, 3]]: {}
 |W|=4 total 247: {'F7*': 183, 'R12': 55, 'none': 9}
-0 {'NOT GRAPHIC, none of four, 3-connected=False': 114}
+0 {'not 3-connected': 114}
+1 {'not 3-connected': 134}
+2 {'not 3-connected': 134}
+3 {'not 3-connected': 159}

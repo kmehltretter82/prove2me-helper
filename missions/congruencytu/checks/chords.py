@@ -58,10 +58,13 @@ if __name__ == "__main__":
             if key in seen:
                 continue
             seen.add(key)
-            tag = verdict(cols)
-            if tag == "none":
-                tag = "NOT GRAPHIC, none of four, 3-connected=%s" % three_connected(cols)
-                bad.append((i, a, b, br, lns))
+            if not three_connected(cols):
+                tag = "not 3-connected"
+            else:
+                tag = verdict(cols)
+                if tag == "none":
+                    tag = "3-connected, not graphic, none of four"
+                    bad.append((i, a, b, br, lns))
             c[tag] += 1
         print(i, dict(c), flush=True)
         total += c

@@ -116,3 +116,18 @@ extern "C" int has_minor(const int *cols, int m, int r, int n, const int *due_co
     int k = Search::rank_of(c) - r;
     return k >= 0 && s.contract(c, 0, k);
 }
+
+// 3-connectivity: r(X) + r(E - X) - r(E) >= min(2, |X|) for all X with |X| <= |E| / 2.
+extern "C" int three_connected(const int *cols, int m) {
+    vector<int> all(cols, cols + m), x, y;
+    int r = Search::rank_of(all);
+    for (long mask = 1; mask < (1L << m); mask++) {
+        int k = __builtin_popcountl(mask);
+        if (k > m / 2) continue;
+        x.clear();
+        y.clear();
+        for (int i = 0; i < m; i++) (mask >> i & 1 ? x : y).push_back(cols[i]);
+        if (Search::rank_of(x) + Search::rank_of(y) - r < (k < 2 ? k : 2)) return 0;
+    }
+    return 1;
+}
