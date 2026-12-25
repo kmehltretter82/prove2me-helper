@@ -47,6 +47,12 @@ Setup: `scripts/setup_cloud.sh`. API client: `scripts/p2m.py`, which reads `PROV
    - Write the §4.6 assembly in Lean: core existence, irreducibility of the core, transpose transport, R1/R2, and the §4.5 pivot block computation, using the proved B–E.
    - Then verify the sketch.
 
+5. **theorem_40 sketch** (prove2.me 57338a87-9396-4d62-98cd-680fa773a8e2), from the blueprint.
+   - Files: `M12_theorem40_blueprint.md` and `lean/M12_Blueprint.lean`. The blueprint is UNCOMPILED. It states the children as `def … : Prop`, and `theorem_40_of_children` is the reduction theorem_40 ⇐ DetCompCall ∧ ReduceToClosure ∧ ClosureSolver.
+   - Proved and public since the blueprint was written: `Network.network_tu` (= NetworkTU), `Network.tree_potential` (= TreePotential), `Network.network_realize` and `network_realizeC` (the maths of NetworkRealize; the RAM version is still open).
+   - CostProximity is proved inline in `lean/Sol_theorem_52_sketch.lean` (`cost_proximity` with the lemma_7 and lemma_8 bridges).
+   - Steps: compile the blueprint, upload the open children as theorems, and verify the sketch on 57338a87. Then prove whichever children are pure mathematics.
+
 ## Tasks that stay local
 - **theorem_52 sketch:** `submit/M13Split/Check.lean` has a parse error at line 83, column 59, inside a struct literal `{ k := …, c := 0 } : OInst`. Fix it, check with LSP, then run `up.py`.
 - **theorem_22 upload:** stage-2 extraction paused at 24 of 64 modules. To resume:
