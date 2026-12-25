@@ -1,0 +1,13 @@
+credentials.json
+*.env
+.env*
+.lake/
+.build/
+build/
+*.olean
+*.ilean
+*.c
+lake-manifest.json
+__pycache__/
+state.json
+work/

@@ -1,0 +1,4 @@
+name = "project"
+# Empty on purpose: no dependencies, no targets.
+# With LEAN_PATH pointing at your prebuilt .olean directories in the MCP server environment,
+# `lake serve` (used by lean-lsp-mcp) resolves imports via LEAN_PATH and rebuilds nothing.
