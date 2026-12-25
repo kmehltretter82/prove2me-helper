@@ -34,3 +34,9 @@ Definition `CongruencyTU_NetworkRealizeC` (job 02159715) and theorem `Congruency
 - Reachability as a closure with fuel `|dom|+1`: prove `grow s_m = s_m ∨ m+1 ≤ card s_m` by induction on m (no separate monotonicity lemma needed).
 - Two-colouring that works from any valid colouring: colour = parity of closure from the first component element in the list (`twoCol`), `twoCol = xor (f z) (f root)`.
 Dead ends: none.
+
+## 2026-12-25, cloud session, theorem_40 sketch
+`M12_Blueprint.lean` was never compiled; its reduction `theorem_40_of_children` compiled unchanged once the three children (`DetCompCall`, `ReduceToClosure`, `ClosureSolver`) were turned from `def … : Prop` into theorem statements and the sketch applied them with `obtain ⟨Link, hpre, hpost, r, hr⟩ := …` (the Props are `∃` / `∀` and unfold without help). Sketch SKETCH_ACCEPTED (957fb37f); children published as `Theorem40.det_comp_call`, `reduce_to_closure`, `closure_solver`. `Proximity.cost_proximity` (1d3204cc) proved from `lemma_7`/`lemma_8` and ACCEPTED (0ef3aaff).
+- Local stubs for platform theorems: write `preamble ++ formal_statement` to `Theorems/Thm_<name with _>.lean` and build with `lake build Theorems.Thm_<name>`; `#print axioms` then shows `sorryAx` from the stubs only.
+- Child statements were written once as a Lean `def … : Prop` (blueprint) and mechanically converted to `theorem X : <body> := by sorry`; cut the body at the first `\n\n/-` (docstring or section comment).
+Dead ends: none.
