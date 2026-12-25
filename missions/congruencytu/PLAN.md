@@ -40,6 +40,10 @@ Setup: `scripts/setup_cloud.sh`. API client: `scripts/p2m.py`, which reads `PROV
 3. **Child A `irreducible_cases`** (Schrijver Cor. 19.6b), via Truemper.
    - Plan: `M10_childA_plan.md`. This is large: 6–9.5k lines.
 4. **Sketch for decomposition_cases** (D and E are now proved, so only A is missing): `decomposition_cases ⇐ A`, using the proved B, C, D and E.
+   - **Assigned to cloud Session 1, branch `cloud/sketch-14`.** Target: the public `CongruencyTU.Seymour.decomposition_cases_transpose` (5adb4dc0-d3ad-55d3-9ce6-12ff12a49786).
+   - Submit child A `Seymour.irreducible_cases` (§5.1) as a new open child theorem.
+   - Write the §4.6 assembly in Lean: core existence, irreducibility of the core, transpose transport, R1/R2, and the §4.5 pivot block computation, using the proved B–E.
+   - Then verify the sketch.
 
 ## Tasks that stay local
 - **theorem_52 sketch:** `submit/M13Split/Check.lean` has a parse error at line 83, column 59, inside a struct literal `{ k := …, c := 0 } : OInst`. Fix it, check with LSP, then run `up.py`.
