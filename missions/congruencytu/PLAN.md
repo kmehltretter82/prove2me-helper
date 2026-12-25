@@ -18,9 +18,10 @@ Setup: `scripts/setup_cloud.sh`. API client: `scripts/p2m.py`, which reads `PROV
   - `CongruencyTU.Seymour.pivot_core`
   - `CongruencyTU.Network.network_tu`
   - `CongruencyTU.Network.tree_potential`
-  - `CongruencyTU.Seymour.irreducible_sum3_of_split` (child B; theorem 5a3ede4c-6a5b-56fa-b3cb-c50862c2c80a, proof submitted 2026-12-25)
+  - `CongruencyTU.Seymour.irreducible_sum3_of_split` (child B; theorem 5a3ede4c-6a5b-56fa-b3cb-c50862c2c80a, proof ACCEPTED, submission c106e62a-73f2-4a56-9bbd-c221a6da318a)
   - `CongruencyTU.Seymour.decomp_extend` (child D; theorem 381b183c-033e-51cb-b270-a948a5d98e83, proof ACCEPTED, submission e2a84d74-bb41-4996-aa1f-31eb2ee30960, 500 lines; source `lean/Seymour_decomp_extend.lean`)
   - `CongruencyTU.Seymour.network_extend` (child E; theorem 18fca784-6777-5d9f-be26-7d253f90d3c5, proof ACCEPTED, submission 32cf6a15-200c-409c-b4a5-608e33dd1dea, 479 lines; source `lean/Seymour_network_extend.lean`)
+  - `CongruencyTU.Network.network_realize` (task 2; note: `realize` makes choices with `Classical.epsilon`, so a computable version may still be needed for a RAM program; theorem dcc06c2b-fe3b-52f5-b121-5813a5ee24d9, submission 0d64d01b-4f7f-459d-a92f-6fdc088916ad ACCEPTED, 2026-12-25). It uses the public definition `CongruencyTU_NetworkRealize` (bdae6020-39af-5d48-b5ca-0a6d077b4304).
 - **Accepted sketches:**
   - theorem_14 ⇐ `Seymour.decomposition_cases` ∧ `Seymour.decomposition_algorithm`
   - theorem_15 ⇐ theorem_35, 40, 52 + `BaseBlock.case_classifier` + `BaseBlock.solver_dispatch`
@@ -33,7 +34,8 @@ Setup: `scripts/setup_cloud.sh`. API client: `scripts/p2m.py`, which reads `PROV
    - Reusable pieces: D has `tu_scale` (signed copies of rows of a TU matrix stay TU) and a symmetry trick (one `addRow` lemma, then block swap and transpose). E has the potential form `NetExt.Net` with `row_add` / `col_add`, which also fits other "restore a line" arguments on network matrices.
    - Lean notes: see `notes/SWARM_LOG.md`.
 2. **`NetworkRealize` maths core** (Lemma 32, realizing a network matrix).
-   - Draft: `M12_NetworkRealize.lean` (1661 lines, uncompiled).
+   - **Done** (2026-12-25): `CongruencyTU.Network.network_realize`, see State. Correctness only; no RAM program and no running-time bound.
+   - Sources: `Def_CongruencyTU_NetworkRealize.lean` (the procedure), `M12_NetworkRealize_solution.lean` (the proof).
    - Plan: `M12_network_realize.md`.
 3. **Child A `irreducible_cases`** (Schrijver Cor. 19.6b), via Truemper.
    - Plan: `M10_childA_plan.md`. This is large: 6–9.5k lines.

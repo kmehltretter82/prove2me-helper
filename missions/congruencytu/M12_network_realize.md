@@ -55,6 +55,8 @@ At the end label the `k+1` sets, look up `e_r` for each row and a pair `(A,B)` f
 A Python version of the procedure was run on 12,000 random network matrices (`k ≤ 8`, `n ≤ 9`, including `k = 0` and `n = 0`, random `u` order and colours). Every output was a valid realization. The script was in the session scratchpad and is not kept.
 
 ## 7. Where I stopped / next steps
+**Update 2026-12-25:** the mathematics is now verified as `CongruencyTU.Network.network_realize` (see PLAN.md). The Lean sources are `Def_CongruencyTU_NetworkRealize.lean` and `M12_NetworkRealize_solution.lean`. The notes below describe the older, uncompiled draft. The remark on machine proofs (the choices are fixed by `Classical.choose`/`epsilon`) still applies.
+
 - The Lean file contains a proof attempt for every lemma, with no added hypotheses. **It has never been compiled**, so none of it is verified; expect errors.
 - I stopped during the name check. Still to grep: `Set.ncard_le_ncard`, `Bool.eq_false_iff`, `decide_eq_decide`, `Fintype.card_coe`, `not_iff_not`, `List.Perm.nodup_iff`, `IsTrans`; whether `fromEdgeSet_adj` takes its set explicitly; whether `le_top` accepts `completeGraph`.
 - Likely trouble spots: `tauto` calls with many hypotheses; `generalize` of `Classical.epsilon` in `attach_spec` and `realize_spec`; `simp only [realizeAux]`; instance match for `insertionSort`.
