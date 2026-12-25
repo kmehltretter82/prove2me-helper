@@ -19,21 +19,25 @@ Setup: `scripts/setup_cloud.sh`. API client: `scripts/p2m.py`, which reads `PROV
   - `CongruencyTU.Network.network_tu`
   - `CongruencyTU.Network.tree_potential`
   - `CongruencyTU.Seymour.irreducible_sum3_of_split` (child B; theorem 5a3ede4c-6a5b-56fa-b3cb-c50862c2c80a, proof submitted 2026-12-25)
+  - `CongruencyTU.Seymour.decomp_extend` (child D; theorem 381b183c-033e-51cb-b270-a948a5d98e83, proof ACCEPTED, submission e2a84d74-bb41-4996-aa1f-31eb2ee30960, 500 lines; source `lean/Seymour_decomp_extend.lean`)
+  - `CongruencyTU.Seymour.network_extend` (child E; theorem 18fca784-6777-5d9f-be26-7d253f90d3c5, proof ACCEPTED, submission 32cf6a15-200c-409c-b4a5-608e33dd1dea, 479 lines; source `lean/Seymour_network_extend.lean`)
 - **Accepted sketches:**
   - theorem_14 ⇐ `Seymour.decomposition_cases` ∧ `Seymour.decomposition_algorithm`
   - theorem_15 ⇐ theorem_35, 40, 52 + `BaseBlock.case_classifier` + `BaseBlock.solver_dispatch`
 - **Open:** theorem_22, 14, 35, 40, 52, 15, 2, and theorem_18 (unfaithful, not needed).
 
 ## Tasks for the cloud session (pure matrix/graph maths; suits Opus 5.6)
-1. **Child D `Seymour.decomp_extend`** (Artmann App. B.4) and **child E `Seymour.network_extend`**.
-   - Statements are in `M10_research_round4.md` §7.
-   - Prove them, then submit them as standalone public theorems.
+1. **DONE (cloud session, 2026-12-25): child D `Seymour.decomp_extend`** (Artmann App. B.4) and **child E `Seymour.network_extend`**.
+   - Statements are in `M10_research_round4.md` §7, uploaded verbatim as public theorems; both proofs ACCEPTED (see State).
+   - Both compile in about 5 s at default heartbeats and use only propext, Classical.choice, Quot.sound.
+   - Reusable pieces: D has `tu_scale` (signed copies of rows of a TU matrix stay TU) and a symmetry trick (one `addRow` lemma, then block swap and transpose). E has the potential form `NetExt.Net` with `row_add` / `col_add`, which also fits other "restore a line" arguments on network matrices.
+   - Lean notes: see `notes/SWARM_LOG.md`.
 2. **`NetworkRealize` maths core** (Lemma 32, realizing a network matrix).
    - Draft: `M12_NetworkRealize.lean` (1661 lines, uncompiled).
    - Plan: `M12_network_realize.md`.
 3. **Child A `irreducible_cases`** (Schrijver Cor. 19.6b), via Truemper.
    - Plan: `M10_childA_plan.md`. This is large: 6–9.5k lines.
-4. **Sketch for decomposition_cases** once D and E are proved: `decomposition_cases ⇐ A`, using the proved B, C, D and E.
+4. **Sketch for decomposition_cases** (D and E are now proved, so only A is missing): `decomposition_cases ⇐ A`, using the proved B, C, D and E.
 
 ## Tasks that stay local
 - **theorem_52 sketch:** `submit/M13Split/Check.lean` has a parse error at line 83, column 59, inside a struct literal `{ k := …, c := 0 } : OInst`. Fix it, check with LSP, then run `up.py`.
@@ -42,6 +46,7 @@ Setup: `scripts/setup_cloud.sh`. API client: `scripts/p2m.py`, which reads `PROV
 - **theorem_40 blueprint:** `Lean/Proofs/M12_Blueprint.lean`.
 
 ## Files in this folder
+- `lean/`: the accepted proofs of children D and E (the same files that were uploaded).
 - `M10_research_round4.md`: the route for decomposition_cases through children A–E, with the Lean statements in §7.
 - `M10_childA_plan.md`: the plan for child A.
 - `M12_network_realize.md`: the plan for NetworkRealize.
