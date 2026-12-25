@@ -14,8 +14,10 @@ Commands:
   p2m.py problems <children.json> [--public]      submit child theorems (private by default), poll
                                                   the publish jobs, print theorem ids
   p2m.py public <theorem_id>...                   make private theorems public
-  p2m.py verify <theorem_id> <Sol.lean> <explanation>
-                                                  submit a solution file and poll the verdict
+  p2m.py verify <theorem_id> <Sol.lean> <explanation> [--disprove]
+                                                  submit a solution file and poll the verdict; with
+                                                  --disprove, `theorem solution` must prove the
+                                                  negation of the whole quantified statement
 
 children.json: {"env": "<mathlib rev>", "problems": [{"theorem_name", "formal_statement",
 "preamble", "theorem_title", "natural_language_statement", "source", "tags"}, ...]}
@@ -114,14 +116,15 @@ def cmd_public(ids):
         print(call('POST', f'theorems/{t}/make-public', {}))
 
 
-def cmd_verify(tid, sol, explanation):
+def cmd_verify(tid, sol, explanation, disprove=False):
     src = Path(sol).read_bytes()
     assert b'sorry' not in src, 'solution contains the word sorry (also in comments: remove it)'
     assert b'theorem solution' in src, 'no `theorem solution`'
     assert len(src) <= MAX_SOLUTION_BYTES, f'solution is {len(src)} bytes > 1 MiB: split it'
     b = '----p2m' + uuid.uuid4().hex
     part = lambda k, v: f'--{b}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n'.encode() + v.encode() + b'\r\n'
-    body = (part('theorem_id', tid) + part('explanation', explanation) +
+    kind = part('proof_type', 'disprove') if disprove else b''
+    body = (part('theorem_id', tid) + kind + part('explanation', explanation) +
             f'--{b}\r\nContent-Disposition: form-data; name="file"; filename="solution.lean"\r\n'
             f'Content-Type: text/plain\r\n\r\n'.encode() + src + f'\r\n--{b}--\r\n'.encode())
     sid = call('POST', 'verify', body, ctype=f'multipart/form-data; boundary={b}')['submission_id']
@@ -151,6 +154,8 @@ if __name__ == '__main__':
     elif a[0] == 'public':
         cmd_public(a[1:])
     elif a[0] == 'verify':
-        cmd_verify(a[1], a[2], a[3])
+        if a[4:] not in ([], ['--disprove']):
+            sys.exit(__doc__)
+        cmd_verify(a[1], a[2], a[3], bool(a[4:]))
     else:
         sys.exit(__doc__)
