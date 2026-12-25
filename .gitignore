@@ -4,6 +4,7 @@ credentials.json
 .lake/
 .build/
 build/
+logs/
 *.olean
 *.ilean
 *.c

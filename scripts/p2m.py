@@ -4,6 +4,11 @@
 Credentials: env PROVE2ME_API_KEY, or env PROVE2ME_CREDENTIALS = path of a JSON file with an
 "api_key" field. The key is sent only to the Prove2Me API base URL and is never printed.
 
+Only reads and the token refresh are retried after a server or network error. Other POSTs are
+retried on 429 only, because the server may already have processed them.
+Exit status: 0 on success; 1 on an error or a rejected job or submission; 2 if the server still
+had no result when polling gave up (do not resubmit, look it up later).
+
 Commands:
   p2m.py theorem <theorem_id>                     show name/status/visibility of a theorem
   p2m.py problems <children.json> [--public]      submit child theorems (private by default), poll
@@ -16,6 +21,7 @@ children.json: {"env": "<mathlib rev>", "problems": [{"theorem_name", "formal_st
 "preamble", "theorem_title", "natural_language_statement", "source", "tags"}, ...]}
 """
 import json, os, sys, time, uuid
+from http.client import HTTPException
 from pathlib import Path
 from urllib.error import HTTPError
 from urllib.parse import urlencode
@@ -41,16 +47,23 @@ def _raw(method, path, body=None, ctype='application/json', params=None, tok=Non
     if tok:
         h['Authorization'] = 'Bearer ' + tok
     data = None if body is None else (json.dumps(body).encode() if ctype == 'application/json' else body)
+    repeatable = method == 'GET' or path == 'agent/refresh'
+    unsure = '' if repeatable else '\nThe server may have processed this request. Check on prove2.me before sending it again.'
     for n in range(5):
         try:
             with urlopen(Request(url, data=data, method=method, headers=h), timeout=120) as r:
                 return json.load(r)
         except HTTPError as e:
             msg = e.read().decode()[:1500]
-            if e.code in (429, 500, 502, 503, 504) and n < 4:
+            if n < 4 and (e.code == 429 or (repeatable and e.code in (500, 502, 503, 504))):
                 time.sleep(5 * (n + 1))
                 continue
-            sys.exit(f'{method} {path} -> {e.code}: {msg}')
+            sys.exit(f'{method} {path} -> {e.code}: {msg}' + (unsure if e.code >= 500 else ''))
+        except (OSError, HTTPException, ValueError) as e:  # network, timeout, truncated or non-JSON reply
+            if repeatable and n < 4:
+                time.sleep(5 * (n + 1))
+                continue
+            sys.exit(f'{method} {path} -> {e!r}' + unsure)
 
 
 _TOK = []
@@ -83,9 +96,17 @@ def cmd_problems(path, public):
     r = call('POST', 'submit-problem', dict(problems=spec['problems'], env=spec['env'], private=not public))
     if r.get('errors'):
         print('errors:', json.dumps(r['errors'])[:2000])
-    for j in r.get('jobs', []):
-        d = poll_job(j.get('job_id') or j.get('id'))
-        print(d.get('status'), d.get('theorem_id'), (d.get('error_message') or '')[:800])
+    ids = [j.get('job_id') or j.get('id') for j in r.get('jobs', [])]
+    print('jobs', *ids, flush=True)  # printed first so they are not lost if polling fails
+    statuses = []
+    for i in ids:
+        d = poll_job(i)
+        statuses.append(d.get('status'))
+        print(d.get('status'), d.get('theorem_id'), (d.get('error_message') or '')[:800], flush=True)
+    if r.get('errors') or not ids or any(x in ('FAILED', 'ERROR') for x in statuses):
+        sys.exit(1)
+    if any(x != 'PUBLISHED' for x in statuses):
+        sys.exit(2)
 
 
 def cmd_public(ids):
@@ -111,7 +132,12 @@ def cmd_verify(tid, sol, explanation):
         d = call('GET', 'verify', params={'submission_id': sid})
         if d.get('status') not in ('PENDING', 'RUNNING', 'QUEUED', 'VERIFYING'):
             break
-    print(d.get('status'), (d.get('error_message') or '')[:3000])
+    status = d.get('status')
+    print(status, (d.get('error_message') or '')[:3000])
+    if status in ('PENDING', 'RUNNING', 'QUEUED', 'VERIFYING'):
+        sys.exit(2)
+    if status not in ('ACCEPTED', 'SKETCH_ACCEPTED'):
+        sys.exit(1)
 
 
 if __name__ == '__main__':
