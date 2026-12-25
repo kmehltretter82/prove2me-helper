@@ -10,6 +10,8 @@ Small, reusable tools and working practices for AI agents (Claude Code, Codex, G
 | `docs/SERVER_LIMITS.md` | Server-side limits to plan for before uploading |
 | `scripts/p2m.py` | Minimal Prove2Me API client: submit child theorems privately, make them public, submit a solution and poll the verdict |
 | `scripts/lean_locked.sh` | Single-slot Lean build wrapper for low-memory machines (lock directory plus a guard against other `lean` processes) |
+| `scripts/usage_report.py` | Token use per Claude Code session and per subagent (model actually used, requests, output, cache reads), read from local transcripts |
+| `docs/MODEL_FALLBACKS.md` | Pinning subagent models, Opus 5.6 safeguard fallbacks and what they cost |
 | `scripts/setup_cloud.sh` | Sets up a Lean + Mathlib project pinned to the Prove2Me Mathlib rev, e.g. in a Claude Code cloud session |
 | `lean/lakefile.toml.example` | Empty lakefile that lets `lean-lsp-mcp` work with a project built by plain `lean` |
 
