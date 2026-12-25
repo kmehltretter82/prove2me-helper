@@ -167,10 +167,9 @@ def run(k, only_off_line=True):
             T = [name[x] for x in T_S + W]
             assert len(set(T)) == 4
             cols = [(1 << a) | (1 << b) for a, b in edges] + [sum(1 << t for t in T)]
-            got = minors_in(cols, [F7s]) or minors_in(cols, [F7]) or minors_in(cols, [R10, R12])
-            tag = ",".join(sorted(got)) or "none"
+            tag = verdict(cols)
             cnt[tag] += 1
-            if not got:
+            if tag in ("graphic", "none"):
                 nones.append((WE, nb, grp, branch, lines))
         print(f"  W-edges {WE} T_S-nbrs {nb} y-groups {grp}: {dict(cnt)}", flush=True)
         total += cnt

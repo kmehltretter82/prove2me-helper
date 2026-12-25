@@ -4,33 +4,6 @@ from bm import *
 import graft44 as g
 
 
-def dual_standard(a_rows, nb):
-    """Dual of [I_r | A] is [I_nb | A^T]."""
-    r = len(a_rows)
-    return [1 << j for j in range(nb)] + [sum((a_rows[i][j] & 1) << j for j in range(nb)) for i in range(r)]
-
-
-def graphic_dual(edges, n, name):
-    """Cographic matroid M*(G)."""
-    cols = [(1 << a) ^ (1 << b) for a, b in edges]
-    basis, rest = [], []
-    for c in cols:
-        (basis if rank(basis + [c]) > len(basis) else rest).append(c)
-    combo = {}
-    for m in range(1 << len(basis)):
-        v = 0
-        for i, b in enumerate(basis):
-            if m >> i & 1:
-                v ^= b
-        combo[v] = m
-    a = [[combo[c] >> i & 1 for c in rest] for i in range(len(basis))]
-    return Target(name, dual_standard(a, len(rest)))
-
-
-K33s = graphic_dual(g.LINES, 6, "M*(K33)")
-K5s = graphic_dual([(a, b) for a in range(5) for b in range(a + 1, 5)], 5, "M*(K5)")
-
-
 def three_connected(cols):
     n, r = len(cols), rank(cols)
     for m in range(1, 1 << n):

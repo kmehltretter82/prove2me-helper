@@ -2,7 +2,7 @@
 from collections import Counter
 from itertools import combinations
 from bm import *
-from classify import K33s, K5s, three_connected
+from classify import three_connected
 
 LINES = [(a, b) for a in (0, 1, 2) for b in (3, 4, 5)]
 
@@ -27,13 +27,11 @@ def graft(edges, T):
     return [sum(1 << v for v in e) for e in edges] + [sum(1 << t for t in T)]
 
 
-def verdict(cols):
-    got = minors_in(cols, [F7s]) or minors_in(cols, [F7]) or minors_in(cols, [R10, R12])
-    if got:
-        return ",".join(sorted(got))
-    if not (minors_in(cols, [K33s]) or minors_in(cols, [K5s])):
-        return "graphic"
-    return "NOT GRAPHIC, none of four, 3-connected=%s" % three_connected(cols)
+def tagged(cols):
+    t = verdict(cols)
+    if t == "none":
+        t = "NOT GRAPHIC, none of four, 3-connected=%s" % three_connected(cols)
+    return t
 
 
 def g3(n, edges):
@@ -87,7 +85,7 @@ def triangle_case():
                     key = frozenset(cols)
                     if key not in seen:
                         seen.add(key)
-                        c[verdict(cols)] += 1
+                        c[tagged(cols)] += 1
     print("4.3 triangle case:", dict(c), flush=True)
 
 
@@ -98,7 +96,7 @@ def end_cases():
         if set(LINES[i]) & set(LINES[j]):
             continue
         n, edges, (u, v) = subdivided([i, j])
-        c[verdict(graft(edges + [frozenset((u, v))], [u, v, *LINES[i], *LINES[j]]))] += 1
+        c[tagged(graft(edges + [frozenset((u, v))], [u, v, *LINES[i], *LINES[j]]))] += 1
     print("end case 2:", dict(c), flush=True)
     # case 3: chord between interior nodes of two lines from o, T = u, v and their far ends
     c = Counter()
@@ -110,7 +108,7 @@ def end_cases():
         a, = set(LINES[i]) - {o}
         b, = set(LINES[j]) - {o}
         n, edges, (u, v) = subdivided([i, j])
-        c[verdict(graft(edges + [frozenset((u, v))], [u, v, a, b]))] += 1
+        c[tagged(graft(edges + [frozenset((u, v))], [u, v, a, b]))] += 1
     print("end case 3:", dict(c), flush=True)
     # case 4: at most 2 chords, each with a cubic interior end in T whose line neighbours are in T
     for nch in (1, 2):
@@ -135,10 +133,10 @@ def end_cases():
                         key = frozenset(cols)
                         if key not in seen:
                             seen.add(key)
-                            c[verdict(cols)] += 1
+                            c[tagged(cols)] += 1
         print(f"end case 4, {nch} chord(s):", dict(c), flush=True)
 
 
 if __name__ == "__main__":
-    triangle_case()
-    end_cases()
+    import sys
+    {"tri": triangle_case, "end": end_cases}[sys.argv[1]]()

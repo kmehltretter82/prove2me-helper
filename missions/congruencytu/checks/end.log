@@ -1,0 +1,5 @@
+end case 2: {'F7*': 18}
+end case 3: {'R12': 18}
+end case 4, 1 chord(s): {'F7*': 432, 'R12': 72}
+end case 4, 2 chord(s): {'R12': 180, 'F7*': 1260}
+exit 0

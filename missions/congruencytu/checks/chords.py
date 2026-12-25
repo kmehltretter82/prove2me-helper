@@ -3,7 +3,7 @@ from collections import Counter
 from itertools import combinations
 from bm import *
 import graft44 as g
-from classify import K33s, K5s, three_connected, matrix_of
+from classify import matrix_of, three_connected
 
 
 def extensions(x):
@@ -33,36 +33,36 @@ def extensions(x):
             yield a, b, br, lns
 
 
-def cols_of(x, a, b, br, lns):
+def cols_of(x, a, b, br, lns, k):
     WE, nb, grp = x[0], x[1], x[2]
-    W = [('w', 0)]
-    extra = [(W[0], ('t', t)) for t in nb[0]] + [(W[0], ('y', 0)), (a, b)]
+    W = [('w', i) for i in range(k)]
+    yof = {w: i for i, gr in enumerate(grp) for w in gr}
+    extra = [(W[p], W[q]) for p, q in WE] + [(W[w], ('t', t)) for w in range(k) for t in nb[w]]
+    extra += [(W[w], ('y', yof[w])) for w in range(k)] + [(a, b)]
     name, edges = g.build(br, lns, extra, W)
-    T = [name[('t', i)] for i in range(3)] + [name[W[0]]]
+    T = [name[('t', i)] for i in range(4 - k)] + [name[w] for w in W]
     return [(1 << u) | (1 << v) for u, v in edges if u != v] + [sum(1 << t for t in T)]
 
 
 if __name__ == "__main__":
-    nones = g.run(1)
+    import sys
+    nones = g.run(int(sys.argv[1]))
     total, bad = Counter(), []
     for i, x in enumerate(nones):
         seen, c = set(), Counter()
         for a, b, br, lns in extensions(x):
-            cols = cols_of(x, a, b, br, lns)
+            cols = cols_of(x, a, b, br, lns, int(sys.argv[1]))
             if len(set(cols)) < len(cols):
                 continue  # parallel edge
             key = frozenset(cols)
             if key in seen:
                 continue
             seen.add(key)
-            got = minors_in(cols, [F7s]) or minors_in(cols, [F7]) or minors_in(cols, [R10, R12])
-            if got:
-                c[",".join(got)] += 1
-            elif minors_in(cols, [K33s]) or minors_in(cols, [K5s]):
-                c["NOT GRAPHIC, none of four"] += 1
+            tag = verdict(cols)
+            if tag == "none":
+                tag = "NOT GRAPHIC, none of four, 3-connected=%s" % three_connected(cols)
                 bad.append((i, a, b, br, lns))
-            else:
-                c["graphic"] += 1
+            c[tag] += 1
         print(i, dict(c), flush=True)
         total += c
     print("total", dict(total))
