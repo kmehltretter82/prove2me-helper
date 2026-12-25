@@ -25,3 +25,12 @@ Fix patterns:
 - Rank ≤ 1 → vanishing minors: `finrank_le_one_iff` on `range mulVecLin`; rank drop: `Submodule.finrank_lt_finrank_of_lt` on column spans.
 - Name here: `Finset.card_insert_of_notMem`.
 Dead ends: none.
+
+## 2026-12-25, cloud session, computable network realization (realizeC)
+Definition `CongruencyTU_NetworkRealizeC` (job 02159715) and theorem `CongruencyTU.Network.network_realizeC` (d1128a37) published; proof submission 1e50dc98 ACCEPTED. One failed submission (5464d3d2, SORRY) before.
+- **The server compiles with `autoImplicit false`.** A lemma with an auto-bound variable (`lemma mem_classesL : C ∈ ...` with `C` undeclared) compiled locally but failed on the server; the verdict only said "line N: declaration uses `sorry`" for the *users* of that lemma, not the failing lemma itself. Always test with `set_option autoImplicit false` at the top of the file.
+- A "SORRY" verdict with sorry-free source means an elaboration error was recovered on the server: look for environment-dependent options (autoImplicit), not at the flagged lines.
+- Computable `Finset` code: `Finset.toList` and `Function.invFun` are noncomputable; use `Finset.sort` with a local order (instances `IsTrans`, `Std.Total`, `Std.Antisymm` on `fun a b => fkey a ≤ fkey b`), `List.find?`, `List.idxOf`. For `#eval` on `Matrix` arguments instances may not unfold `Matrix`: pass `fun r a => M r a`.
+- Reachability as a closure with fuel `|dom|+1`: prove `grow s_m = s_m ∨ m+1 ≤ card s_m` by induction on m (no separate monotonicity lemma needed).
+- Two-colouring that works from any valid colouring: colour = parity of closure from the first component element in the list (`twoCol`), `twoCol = xor (f z) (f root)`.
+Dead ends: none.
