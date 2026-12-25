@@ -19,6 +19,7 @@ Setup: `scripts/setup_cloud.sh`. API client: `scripts/p2m.py`, which reads `PROV
   - `CongruencyTU.Network.network_tu`
   - `CongruencyTU.Network.tree_potential`
   - `CongruencyTU.Seymour.irreducible_sum3_of_split` (child B; theorem 5a3ede4c-6a5b-56fa-b3cb-c50862c2c80a, proof submitted 2026-12-25)
+  - `CongruencyTU.Network.network_realize` (task 2; theorem dcc06c2b-fe3b-52f5-b121-5813a5ee24d9, submission 0d64d01b-4f7f-459d-a92f-6fdc088916ad ACCEPTED, 2026-12-25). It uses the public definition `CongruencyTU_NetworkRealize` (bdae6020-39af-5d48-b5ca-0a6d077b4304).
 - **Accepted sketches:**
   - theorem_14 ⇐ `Seymour.decomposition_cases` ∧ `Seymour.decomposition_algorithm`
   - theorem_15 ⇐ theorem_35, 40, 52 + `BaseBlock.case_classifier` + `BaseBlock.solver_dispatch`
@@ -29,7 +30,8 @@ Setup: `scripts/setup_cloud.sh`. API client: `scripts/p2m.py`, which reads `PROV
    - Statements are in `M10_research_round4.md` §7.
    - Prove them, then submit them as standalone public theorems.
 2. **`NetworkRealize` maths core** (Lemma 32, realizing a network matrix).
-   - Draft: `M12_NetworkRealize.lean` (1661 lines, uncompiled).
+   - **Done** (2026-12-25): `CongruencyTU.Network.network_realize`, see State. Correctness only; no RAM program and no running-time bound.
+   - Sources: `Def_CongruencyTU_NetworkRealize.lean` (the procedure), `M12_NetworkRealize_solution.lean` (the proof).
    - Plan: `M12_network_realize.md`.
 3. **Child A `irreducible_cases`** (Schrijver Cor. 19.6b), via Truemper.
    - Plan: `M10_childA_plan.md`. This is large: 6–9.5k lines.
