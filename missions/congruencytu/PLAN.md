@@ -23,6 +23,7 @@ Setup: `scripts/setup_cloud.sh`. API client: `scripts/p2m.py`, which reads `PROV
   - `CongruencyTU.Seymour.network_extend` (child E; theorem 18fca784-6777-5d9f-be26-7d253f90d3c5, proof ACCEPTED, submission 32cf6a15-200c-409c-b4a5-608e33dd1dea, 479 lines; source `lean/Seymour_network_extend.lean`)
   - `CongruencyTU.Network.network_realize` (task 2; note: `realize` makes choices with `Classical.epsilon`, so a computable version may still be needed for a RAM program; theorem dcc06c2b-fe3b-52f5-b121-5813a5ee24d9, submission 0d64d01b-4f7f-459d-a92f-6fdc088916ad ACCEPTED, 2026-12-25). It uses the public definition `CongruencyTU_NetworkRealize` (bdae6020-39af-5d48-b5ca-0a6d077b4304).
 - **Accepted sketches:**
+  - `CongruencyTU.Seymour.decomposition_cases_transpose` (5adb4dc0-d3ad-55d3-9ce6-12ff12a49786) ⇐ child A `Seymour.irreducible_cases` + proved B, C, D, E. SKETCH_ACCEPTED, submission 169cc1a7-9ee0-4bc0-bdcc-089ee182c947, 450 lines; source `lean/Seymour_decomposition_cases_transpose_sketch.lean`. Child A is public and open: theorem 88d978e2-3d12-5320-9bf6-8a8aba4bff69 (statement `lean/Seymour_irreducible_cases_statement.lean`). The assembly is fully proved (only the five children are imported); it needs `Theorems.Thm_CongruencyTU_Seymour_*` modules locally (sorry stubs).
   - theorem_14 ⇐ `Seymour.decomposition_cases` ∧ `Seymour.decomposition_algorithm`
   - theorem_15 ⇐ theorem_35, 40, 52 + `BaseBlock.case_classifier` + `BaseBlock.solver_dispatch`
 - **Open:** theorem_22, 14, 35, 40, 52, 15, 2, and theorem_18 (unfaithful, not needed).
@@ -40,7 +41,7 @@ Setup: `scripts/setup_cloud.sh`. API client: `scripts/p2m.py`, which reads `PROV
 3. **Child A `irreducible_cases`** (Schrijver Cor. 19.6b), via Truemper.
    - Plan: `M10_childA_plan.md`. This is large: 6–9.5k lines.
 4. **Sketch for decomposition_cases** (D and E are now proved, so only A is missing): `decomposition_cases ⇐ A`, using the proved B, C, D and E.
-   - **Assigned to cloud Session 1, branch `cloud/sketch-14`.** Target: the public `CongruencyTU.Seymour.decomposition_cases_transpose` (5adb4dc0-d3ad-55d3-9ce6-12ff12a49786).
+   - **DONE (branch `cloud/sketch-14`, 2026-12-25): sketch accepted, see State. Only child A remains open for decomposition_cases_transpose.** Originally: Target: the public `CongruencyTU.Seymour.decomposition_cases_transpose` (5adb4dc0-d3ad-55d3-9ce6-12ff12a49786).
    - Submit child A `Seymour.irreducible_cases` (§5.1) as a new open child theorem.
    - Write the §4.6 assembly in Lean: core existence, irreducibility of the core, transpose transport, R1/R2, and the §4.5 pivot block computation, using the proved B–E.
    - Then verify the sketch.

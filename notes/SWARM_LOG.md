@@ -13,3 +13,15 @@ Fix patterns that worked (verified by compiling):
 - Appending a zero or unit line to a TU matrix is `Matrix.IsTotallyUnimodular.fromRows_unitlike`.
 
 Dead ends: none mathematical; the proofs of M10 section 1 (D) and the potential/subdivision argument (E) worked as written.
+
+## 2026-12-25, cloud session, decomposition_cases_transpose sketch
+Child A `Seymour.irreducible_cases` published (theorem 88d978e2, open). Sketch submitted on 5adb4dc0: SKETCH_ACCEPTED (submission 169cc1a7). Compiled locally against sorry stubs (`Theorems/Thm_*.lean`, build each with `lake build Theorems.Thm_X`; `lake build Theorems` alone fails), ~6 s.
+Fix patterns:
+- `Relation.ReflTransGen.lift` here takes explicit endpoints: `ReflTransGen.lift f h _ _ hab`.
+- `cases h with | rowSparse ..` works directly on `DelStep T (univ,univ) c'` for variable `c'`.
+- `Matrix.rank_submatrix_le A r c` works for arbitrary maps; double submatrices (Iᶜ/Jᶜ reindexing) are defeq, no Equiv needed.
+- Rank hypothesis over `{j // j ∈ J}` passed to a lemma on `{j // Q j}` can hit a whnf timeout from a Fintype instance clash; take `{_ : Fintype {j // Q j}}` implicit.
+- Hide splitting equivalences as `∃ s : Fin _ ⊕ Fin _ ≃ Fin k, …` so later steps never unfold `sumCompl`/`equivFin`.
+- Rank ≤ 1 → vanishing minors: `finrank_le_one_iff` on `range mulVecLin`; rank drop: `Submodule.finrank_lt_finrank_of_lt` on column spans.
+- Name here: `Finset.card_insert_of_notMem`.
+Dead ends: none.
