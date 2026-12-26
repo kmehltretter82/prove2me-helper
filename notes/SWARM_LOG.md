@@ -39,4 +39,31 @@ Dead ends: none.
 `M12_Blueprint.lean` was never compiled; its reduction `theorem_40_of_children` compiled unchanged once the three children (`DetCompCall`, `ReduceToClosure`, `ClosureSolver`) were turned from `def … : Prop` into theorem statements and the sketch applied them with `obtain ⟨Link, hpre, hpost, r, hr⟩ := …` (the Props are `∃` / `∀` and unfold without help). Sketch SKETCH_ACCEPTED (957fb37f); children published as `Theorem40.det_comp_call`, `reduce_to_closure`, `closure_solver`. `Proximity.cost_proximity` (1d3204cc) proved from `lemma_7`/`lemma_8` and ACCEPTED (0ef3aaff).
 - Local stubs for platform theorems: write `preamble ++ formal_statement` to `Theorems/Thm_<name with _>.lean` and build with `lake build Theorems.Thm_<name>`; `#print axioms` then shows `sorryAx` from the stubs only.
 - Child statements were written once as a Lean `def … : Prop` (blueprint) and mechanically converted to `theorem X : <body> := by sorry`; cut the body at the first `\n\n/-` (docstring or section comment).
+
+## 2026-12-25, cloud session, theorem_35 sketch (branch `cloud/theorem-35`)
+Submissions:
+- Definition `CongruencyTU_NetworkCCC` (6b1ad0ac): PUBLISHED.
+- Children published private, then made public: `NetCCC.claim_37` 6c6d1583, `NetCCC.theorem_38` 40154758, `NetCCC.lemma_39` 3be42d75, `NetCCC.lemma_36` 94f74008, `Supplement.theorem_11_ii` 4275a9c6.
+- `NetCCC.claim_37` proof: ACCEPTED (baf3961a).
+- theorem_35 sketch on d83aa50b: SKETCH_ACCEPTED (9101473b).
+- Both files compiled locally first (about 5 s each), against sorry stubs of the children. No failed submissions.
+
+Fix patterns (verified by compiling):
+- For `f : Fin (cccOf …).na → ℤ`, `rw` with a lemma stated over `Fin (k + k + n + n)` fails: the binder types differ syntactically. Use one of:
+  - `show ∑ i : Fin (k + k + n + n), _ = _` first;
+  - `rw [← lemma]; exact h`;
+  - `(lemma …).trans ?_`.
+- A lemma about `CircNet` applied to a flow on `cccOf …` needs the network given explicitly (`(cccOf …).toCircNet`); unification cannot find it from `f`.
+- An `RInst` built from an `OInst` must be an `abbrev`: with `def`, `x - x₀` fails with `HSub (Fin (toR P).n → ℤ) (Fin P.n → ℤ)`.
+- `RandSolves` filters use classical decidability (`Def_CongruencyTU_Machine` has `open Classical`). A monotonicity lemma restating the filter needs `open Classical in`.
+- Flow conservation ⇔ `∑ a, f a * (p tail − p head) = 0` for all `p`. Use `Finset.sum_fiberwise` one way and the indicator potential with `Finset.sum_filter` the other way. Combined with `Network.tree_potential`, this gives Claim 37 without any path or cut combinatorics.
+- Mathlib (this rev) has no lemma for negating a row of a TU matrix. Proved `tu_signRows` (rows times `SignType`) with `isTotallyUnimodular_iff`, `diagonal_mul`, `det_mul`, `det_diagonal`, `map_prod SignType.castHom`.
+- TU-appendable vectors:
+  - row `T u`: `fromRows (replicateRow (Fin 1) (T u)) T = T.submatrix (Sum.elim (fun _ => u) id) id`;
+  - unit vector: `fromRows_unitlike`, then `submatrix Sum.swap id`;
+  - for `ext`, use `fromRows_apply_inl/inr` and `replicateRow_apply`, not `simp [Matrix.fromRows]`.
+- Names in this rev: `Int.modEq_add_fac_self : a + n * t ≡ a [ZMOD n]`, `Int.mod_modEq`, `single_dotProduct`, `max_zero_sub_eq_self`.
+- arXiv is blocked by the proxy. The official arXiv dataset mirror works: `https://storage.googleapis.com/arxiv-dataset/arxiv/arxiv/pdf/2109/2109.03148v3.pdf`.
+- `GET /theorems?q=…&env=all` is fuzzy full-text and slow (minutes). To check that a name is free, grep the results for the exact name.
+
 Dead ends: none.
