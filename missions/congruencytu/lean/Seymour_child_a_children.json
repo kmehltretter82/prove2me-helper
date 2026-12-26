@@ -1,0 +1,70 @@
+{
+ "env": "0df444a360eaa60ab8c11dca51a86af692955474",
+ "problems": [
+  {
+   "theorem_name": "CongruencyTU.Seymour.small_separation_large",
+   "theorem_title": "A 2-separation of an irreducible TU matrix has at least four elements on each side",
+   "formal_statement": "namespace CongruencyTU\n\ntheorem Seymour.small_separation_large :\n    ∀ {k n : ℕ} (C : Matrix (Fin k) (Fin n) ℤ), C.IsTotallyUnimodular →\n      (∀ c', ¬ DelStep C (Finset.univ, Finset.univ) c') →\n      ∀ (I : Finset (Fin k)) (J : Finset (Fin n)),\n        2 ≤ I.card + J.card → 2 ≤ Iᶜ.card + Jᶜ.card → connectivity C I J ≤ 1 →\n        4 ≤ I.card + J.card ∧ 4 ≤ Iᶜ.card + Jᶜ.card := by sorry\n\nend CongruencyTU",
+   "preamble": "import Mathlib\nimport Definitions.Def_CongruencyTU_PivotMinor\nimport Definitions.Def_CongruencyTU_Core\nimport Definitions.Def_CongruencyTU_Seymour\n\nopen CongruencyTU",
+   "natural_language_statement": "Let $C$ be a totally unimodular matrix with no redundant line (no row or column with at most one non-zero entry, and none equal to plus or minus another). If rows $I$ and columns $J$ satisfy $|I|+|J|\\ge2$, $|\\bar I|+|\\bar J|\\ge2$ and\n$$\\operatorname{rank}C[I,\\bar J]+\\operatorname{rank}C[\\bar I,J]\\le1,$$\nthen $|I|+|J|\\ge4$ and $|\\bar I|+|\\bar J|\\ge4$.",
+   "source": "Elementary; used with A. Schrijver, Theory of Linear and Integer Programming (1986), Corollary 19.6b.",
+   "tags": [
+    "matroid",
+    "totally-unimodular",
+    "regular-matroid"
+   ]
+  },
+  {
+   "theorem_name": "CongruencyTU.Seymour.case2_of_r10_pivot_minor",
+   "theorem_title": "A 5 x 5 matrix with an R10 pivot minor is one of the two R10 matrices",
+   "formal_statement": "namespace CongruencyTU\n\ntheorem Seymour.case2_of_r10_pivot_minor :\n    ∀ C : Matrix (Fin 5) (Fin 5) ℤ, HasPivotMinor C baseR10 → SeymourCase2 C := by sorry\n\nend CongruencyTU",
+   "preamble": "import Mathlib\nimport Definitions.Def_CongruencyTU_PivotMinor\nimport Definitions.Def_CongruencyTU_Core\nimport Definitions.Def_CongruencyTU_Seymour\n\nopen CongruencyTU",
+   "natural_language_statement": "Let $C\\in\\mathbb{Z}^{5\\times5}$ have the first matrix $B$ of the exceptional case (a representation of $R_{10}$) as a pivot minor. Then $C$ equals one of the two exceptional $5\\times5$ matrices up to permuting and negating rows and columns. Here the matroid is that of $[I\\mid C]$ and minors, connectivity and 3-connectivity are meant as in the definition file CongruencyTU_PivotMinor.",
+   "source": "M. Naegele, R. Santiago, R. Zenklusen, arXiv:2109.03148v3, Theorem 14 (ii); P. Seymour, Decomposition of regular matroids, J. Combin. Theory Ser. B 28 (1980), 305-359.",
+   "tags": [
+    "matroid",
+    "totally-unimodular",
+    "regular-matroid"
+   ]
+  },
+  {
+   "theorem_name": "CongruencyTU.Seymour.r10_splitter",
+   "theorem_title": "R10 is a splitter for regular matroids (matrix form)",
+   "formal_statement": "namespace CongruencyTU\n\ntheorem Seymour.r10_splitter :\n    ∀ {k n : ℕ} (C : Matrix (Fin k) (Fin n) ℤ), C.IsTotallyUnimodular →\n      IsThreeConnected C → HasPivotMinor C baseR10 → k = 5 ∧ n = 5 := by sorry\n\nend CongruencyTU",
+   "preamble": "import Mathlib\nimport Definitions.Def_CongruencyTU_PivotMinor\nimport Definitions.Def_CongruencyTU_Core\nimport Definitions.Def_CongruencyTU_Seymour\n\nopen CongruencyTU",
+   "natural_language_statement": "Seymour's theorem that $R_{10}$ is a splitter: a 3-connected regular matroid with an $R_{10}$ minor is isomorphic to $R_{10}$. In matrix form: if $C$ is a totally unimodular $k\\times n$ matrix, $C$ is 3-connected and has the $R_{10}$ representation baseR10 as a pivot minor, then $k=5$ and $n=5$. Here the matroid is that of $[I\\mid C]$ and minors, connectivity and 3-connectivity are meant as in the definition file CongruencyTU_PivotMinor.",
+   "source": "P. Seymour, Decomposition of regular matroids, J. Combin. Theory Ser. B 28 (1980), 305-359, (7.4); K. Truemper, Matroid Decomposition, Lemma 11.3.2.",
+   "tags": [
+    "matroid",
+    "totally-unimodular",
+    "regular-matroid"
+   ]
+  },
+  {
+   "theorem_name": "CongruencyTU.Seymour.r12_three_separation",
+   "theorem_title": "An R12 minor induces a 3-separation (matrix form)",
+   "formal_statement": "namespace CongruencyTU\n\ntheorem Seymour.r12_three_separation :\n    ∀ {k n : ℕ} (C : Matrix (Fin k) (Fin n) ℤ), C.IsTotallyUnimodular →\n      IsThreeConnected C → HasPivotMinor C signedR12 →\n      ∃ (I : Finset (Fin k)) (J : Finset (Fin n)),\n        4 ≤ I.card + J.card ∧ 4 ≤ Iᶜ.card + Jᶜ.card ∧ connectivity C I J ≤ 2 := by sorry\n\nend CongruencyTU",
+   "preamble": "import Mathlib\nimport Definitions.Def_CongruencyTU_PivotMinor\nimport Definitions.Def_CongruencyTU_Core\nimport Definitions.Def_CongruencyTU_Seymour\n\nopen CongruencyTU",
+   "natural_language_statement": "If a 3-connected regular matroid has an $R_{12}$ minor, then it has a 3-separation with at least four elements on each side (Seymour obtains six). In matrix form: for a 3-connected totally unimodular $C$ with signedR12 as a pivot minor there are rows $I$ and columns $J$ with $|I|+|J|\\ge4$, $|\\bar I|+|\\bar J|\\ge4$ and\n$$\\operatorname{rank}C[I,\\bar J]+\\operatorname{rank}C[\\bar I,J]\\le2.$$ Here the matroid is that of $[I\\mid C]$ and minors, connectivity and 3-connectivity are meant as in the definition file CongruencyTU_PivotMinor.",
+   "source": "P. Seymour, Decomposition of regular matroids, J. Combin. Theory Ser. B 28 (1980), 305-359, (9.2) and (14.2); K. Truemper, Matroid Decomposition, Section 11.3.",
+   "tags": [
+    "matroid",
+    "totally-unimodular",
+    "regular-matroid"
+   ]
+  },
+  {
+   "theorem_name": "CongruencyTU.Seymour.graphic_or_cographic",
+   "theorem_title": "A 3-connected regular matroid without R10 and R12 minors is graphic or cographic (matrix form)",
+   "formal_statement": "namespace CongruencyTU\n\ntheorem Seymour.graphic_or_cographic :\n    ∀ {k n : ℕ} (C : Matrix (Fin k) (Fin n) ℤ), C.IsTotallyUnimodular →\n      IsThreeConnected C → ¬ HasPivotMinor C baseR10 → ¬ HasPivotMinor C signedR12 →\n      SeymourCase1 C := by sorry\n\nend CongruencyTU",
+   "preamble": "import Mathlib\nimport Definitions.Def_CongruencyTU_PivotMinor\nimport Definitions.Def_CongruencyTU_Core\nimport Definitions.Def_CongruencyTU_Seymour\n\nopen CongruencyTU",
+   "natural_language_statement": "A 3-connected regular matroid with neither an $R_{10}$ nor an $R_{12}$ minor is graphic or cographic. In matrix form: if $C$ is totally unimodular, 3-connected, and has neither baseR10 nor signedR12 as a pivot minor, then $C$ or $C^{\\mathsf T}$ is a network matrix. Here the matroid is that of $[I\\mid C]$ and minors, connectivity and 3-connectivity are meant as in the definition file CongruencyTU_PivotMinor.",
+   "source": "P. Seymour, Decomposition of regular matroids, J. Combin. Theory Ser. B 28 (1980), 305-359, (14.2); K. Truemper, Matroid Decomposition, Lemma 10.3.11 and Theorem 10.2.11.",
+   "tags": [
+    "matroid",
+    "totally-unimodular",
+    "regular-matroid"
+   ]
+  }
+ ]
+}

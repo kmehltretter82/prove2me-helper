@@ -33,6 +33,10 @@ Setup: `scripts/setup_cloud.sh`. API client: `scripts/p2m.py`, which reads `PROV
   - `CongruencyTU.Seymour.decomposition_cases_transpose` (5adb4dc0-d3ad-55d3-9ce6-12ff12a49786) ⇐ child A `Seymour.irreducible_cases` + proved B, C, D, E. SKETCH_ACCEPTED, submission 169cc1a7-9ee0-4bc0-bdcc-089ee182c947, 450 lines; source `lean/Seymour_decomposition_cases_transpose_sketch.lean`. Child A is public and open: theorem 88d978e2-3d12-5320-9bf6-8a8aba4bff69 (statement `lean/Seymour_irreducible_cases_statement.lean`). The assembly is fully proved (only the five children are imported); it needs `Theorems.Thm_CongruencyTU_Seymour_*` modules locally (sorry stubs).
   - theorem_14 ⇐ `Seymour.decomposition_cases` ∧ `Seymour.decomposition_algorithm`
   - theorem_15 ⇐ theorem_35, 40, 52 + `BaseBlock.case_classifier` + `BaseBlock.solver_dispatch`
+  - Child A `Seymour.irreducible_cases` (88d978e2) ⇐ three open classical theorems (below) + two proved lemmas. SKETCH_ACCEPTED, submission 6749ef59-1926-4401-9838-62280f068c76, 2026-12-25; source `lean/Seymour_irreducible_cases_sketch.lean`.
+    - Open, public: `Seymour.r10_splitter` (7a72486d-9386-5ddd-8482-63ccab0f9a53), `Seymour.r12_three_separation` (177f322a-0c4d-5cb4-815b-47ecab61a799), `Seymour.graphic_or_cographic` (062f454c-57f3-5d4c-a94a-21ea53dac6b7). Statements in `lean/Seymour_child_a_children.json`.
+    - Proved, public: `Seymour.small_separation_large` (80e3a2a2-d5be-5d66-a95a-0cc1fe8a78dd, submission 6be419bb-1b37-432f-9116-882df57aa1f0), `Seymour.case2_of_r10_pivot_minor` (94016815-d020-5b41-94bb-168ccfd55a04, submission f87d379f-48d3-4b31-b543-5ecedc732e9c).
+    - They use the new public definition `CongruencyTU_PivotMinor` (`Def_CongruencyTU_PivotMinor.lean`).
 - **Open:** theorem_22, 14, 35, 40, 52, 15, 2, and theorem_18 (unfaithful, not needed).
 
 ## Tasks for the cloud session (pure matrix/graph maths; suits Opus 5.6)
@@ -47,6 +51,7 @@ Setup: `scripts/setup_cloud.sh`. API client: `scripts/p2m.py`, which reads `PROV
    - Plan: `M12_network_realize.md`.
 3. **Child A `irreducible_cases`** (Schrijver Cor. 19.6b), via Truemper.
    - Plan: `M10_childA_plan.md`. This is large: 6–9.5k lines.
+   - **Partly done** (2026-12-25): reduced by an accepted sketch to the R10 splitter, the R12 3-separation and graphic-or-cographic theorems (see State). Child A itself is still open. Finite checks of plan §7: `checks/RESULTS.md`.
 4. **Sketch for decomposition_cases** (D and E are now proved, so only A is missing): `decomposition_cases ⇐ A`, using the proved B, C, D and E.
    - **DONE (branch `cloud/sketch-14`, 2026-12-25): sketch accepted, see State. Only child A remains open for decomposition_cases_transpose.** Originally: Target: the public `CongruencyTU.Seymour.decomposition_cases_transpose` (5adb4dc0-d3ad-55d3-9ce6-12ff12a49786).
    - Submit child A `Seymour.irreducible_cases` (§5.1) as a new open child theorem.

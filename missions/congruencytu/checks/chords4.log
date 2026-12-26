@@ -1,0 +1,19 @@
+  W-edges [(0, 2), (0, 3), (1, 2), (1, 3)] T_S-nbrs ((), (), (), ()) y-groups [[0], [1], [2], [3]]: {'F7*': 138, 'R12': 14}
+  W-edges [(0, 2), (0, 3), (1, 2), (1, 3)] T_S-nbrs ((), (), (), ()) y-groups [[0, 1], [2], [3]]: {'F7*': 41}
+  W-edges [(0, 2), (0, 3), (1, 2), (1, 3)] T_S-nbrs ((), (), (), ()) y-groups [[1], [0, 2], [3]]: {'R12': 41}
+  W-edges [(0, 2), (0, 3), (1, 2), (1, 3)] T_S-nbrs ((), (), (), ()) y-groups [[0, 1, 2], [3]]: {'none': 5}
+  W-edges [(0, 2), (0, 3), (1, 2), (1, 3)] T_S-nbrs ((), (), (), ()) y-groups [[1, 2], [0, 3]]: {'none': 4}
+  W-edges [(0, 2), (0, 3), (1, 2), (1, 3)] T_S-nbrs ((), (), (), ()) y-groups [[0, 1], [2, 3]]: {'F7*': 4}
+  W-edges [(0, 2), (0, 3), (1, 2), (1, 3)] T_S-nbrs ((), (), (), ()) y-groups [[0, 1, 2, 3]]: {}
+|W|=4 total 247: {'F7*': 183, 'R12': 55, 'none': 9}
+0 {'not 3-connected': 114}
+1 {'not 3-connected': 134}
+2 {'not 3-connected': 134}
+3 {'not 3-connected': 159}
+4 {'not 3-connected': 159}
+5 {'not 3-connected': 114}
+6 {'not 3-connected': 134}
+7 {'not 3-connected': 159}
+8 {'not 3-connected': 159}
+total {'not 3-connected': 1266}
+exit 0
