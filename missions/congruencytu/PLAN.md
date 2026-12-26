@@ -46,7 +46,9 @@ Setup: `scripts/setup_cloud.sh`. API client: `scripts/p2m.py`, which reads `PROV
     - Open, public: `Seymour.r10_splitter` (7a72486d-9386-5ddd-8482-63ccab0f9a53), `Seymour.r12_three_separation` (177f322a-0c4d-5cb4-815b-47ecab61a799), `Seymour.graphic_or_cographic` (062f454c-57f3-5d4c-a94a-21ea53dac6b7). Statements in `lean/Seymour_child_a_children.json`.
     - Proved, public: `Seymour.small_separation_large` (80e3a2a2-d5be-5d66-a95a-0cc1fe8a78dd, submission 6be419bb-1b37-432f-9116-882df57aa1f0), `Seymour.case2_of_r10_pivot_minor` (94016815-d020-5b41-94bb-168ccfd55a04, submission f87d379f-48d3-4b31-b543-5ecedc732e9c).
     - They use the new public definition `CongruencyTU_PivotMinor` (`Def_CongruencyTU_PivotMinor.lean`).
-- **Open:** theorem_22, 14, 35 (sketch accepted, see above), 40, 52, 15, 2, and theorem_18 (unfaithful, not needed).
+- **theorem_22 PROVED** (2026-12-26, local session): 221-node split, root `CongruencyTURam.M09Final.theorem_22_of_row` (719dc3db), all public. Its definitions `CongruencyTU_M09*` and helper theorems are reusable.
+- `Supplement.theorem_11_ii` and `Supplement.theorem_56` were proved by another user (2026-12-26).
+- **Open:** theorem_14, 35 (sketch accepted, see above), 40, 52, 15, 2, and theorem_18 (unfaithful, not needed).
 
 ## Tasks for the cloud session (pure matrix/graph maths; suits Opus 5.6)
 1. **DONE (cloud session, 2026-12-25): child D `Seymour.decomp_extend`** (Artmann App. B.4) and **child E `Seymour.network_extend`**.
@@ -77,11 +79,14 @@ Setup: `scripts/setup_cloud.sh`. API client: `scripts/p2m.py`, which reads `PROV
    - **DONE (branch `cloud/theorem-35`, 2026-12-25): sketch accepted, Claim 37 proved, see State.**
    - Remaining: Theorem 11 (ii) is the open mathematics; the three algorithmic children are RAM tasks.
    - Plan, design decisions and notes for the provers of the open children: `M11_theorem35_plan.md`.
+7. **`CongruencyTU.Supplement.lemma_24`** (a61cfcec-8aa9-5dbb-9abe-f0f68df65ef7): eliminate one variable through a tight constraint. Branch `cloud/lemma-24`.
+   - Plan: `M15_lemma24_plan.md`; reference sources in `lemma24_src/`. Scout verdict: true, public material only. Estimate: math about 400 lines, RAM 1500–3000 lines.
+   - Order: (a) the math module first; publish its pure-maths core as a public theorem as soon as it compiles (a proved intermediate step is progress); then (b) list level, (c) RAM, (d) the target.
+   - If a full proof is out of reach, submit a SKETCH on lemma_24 with the RAM parts as open children.
+   - Do NOT work on lemma_9, theorem_11, theorem_5, lemma_10, theorem_4 or theorem_62: their statements are under review for faithfulness (program cost bounds independent of m; theorem_62's backward map).
 
 ## Tasks that stay local
 - **theorem_52 sketch:** `submit/M13Split/Check.lean` has a parse error at line 83, column 59, inside a struct literal `{ k := …, c := 0 } : OInst`. Fix it, check with LSP, then run `up.py`.
-- **theorem_22 upload:** stage-2 extraction paused at 24 of 64 modules. To resume:
-  `nohup bash notes/m09split/stage2.sh >> notes/m09split/stage2.log 2>&1 &`
 - **theorem_40 blueprint:** `Lean/Proofs/M12_Blueprint.lean`.
 
 ## Files in this folder
